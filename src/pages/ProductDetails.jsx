@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 
-const ProductDetail = () => {
+const ProductDetails = () => {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -13,6 +13,7 @@ const ProductDetail = () => {
       .then(res => {
         setProduct(res.data);
         setLoading(false);
+        // ai idea -> setLoading(false); -----alternate---->  .catch(err => setLoading(false)
       });
   }, [id]);
 
@@ -78,4 +79,4 @@ const ProductDetail = () => {
   );
 };
 
-export default ProductDetail;
+export default ProductDetails;
